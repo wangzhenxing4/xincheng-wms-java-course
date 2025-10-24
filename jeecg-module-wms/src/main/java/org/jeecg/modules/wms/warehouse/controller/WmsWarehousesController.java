@@ -131,7 +131,7 @@ public class WmsWarehousesController extends JeecgController<WmsWarehouses, IWms
 	@RequiresPermissions("warehouse:wms_warehouses:deleteBatch")
 	@DeleteMapping(value = "/deleteBatch")
 	public Result<String> deleteBatch(@RequestParam(name="ids",required=true) String ids) {
-		this.wmsWarehousesService.removeByIds(Arrays.asList(ids.split(",")));
+		this.wmsWarehousesService.deleteBatch(Arrays.asList(ids.split(",")));
 		return Result.OK("批量删除成功!");
 	}
 	

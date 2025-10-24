@@ -3,6 +3,8 @@ package org.jeecg.modules.wms.warehouse.service;
 import org.jeecg.modules.wms.warehouse.entity.WmsWarehouses;
 import com.baomidou.mybatisplus.extension.service.IService;
 
+import java.util.List;
+
 /**
  * @Description: 仓库表
  * @Author: jeecg-boot
@@ -11,7 +13,10 @@ import com.baomidou.mybatisplus.extension.service.IService;
  */
 public interface IWmsWarehousesService extends IService<WmsWarehouses> {
 
+    void deleteBatch(List<String> list);
+
     void deleteById(String id);
 
     void add(WmsWarehouses wmsWarehouses);
+
 }

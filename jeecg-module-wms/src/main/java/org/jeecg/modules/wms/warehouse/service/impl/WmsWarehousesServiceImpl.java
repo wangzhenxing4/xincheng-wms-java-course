@@ -9,6 +9,8 @@ import org.springframework.stereotype.Service;
 
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 
+import java.util.List;
+
 /**
  * @Description: 仓库表
  * @Author: jeecg-boot
@@ -17,6 +19,20 @@ import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
  */
 @Service
 public class WmsWarehousesServiceImpl extends ServiceImpl<WmsWarehousesMapper, WmsWarehouses> implements IWmsWarehousesService {
+    @Override
+    public void deleteBatch(List<String> list) {
+        //使用stream流，判断状态为创建的仓库编码才可以删除
+        list.stream().map(warehouseId -> {
+            WmsWarehouses wmsWarehouses = this.getOne(Wrappers.lambdaQuery(WmsWarehouses.class).eq(WmsWarehouses::getId, warehouseId));
+            if (!WarehouseDictEnum.STATUS_CREATED.getCode().equals(wmsWarehouses.getStatus())) {
+                throw new RuntimeException("该仓库状态异常,无法删除");
+            }
+            return wmsWarehouses;
+        }).forEach(wmsWarehouses -> {
+            this.removeById(wmsWarehouses.getId());
+        });
+    }
+
     @Override
     public void deleteById(String id) {
         //根据id查询状态 只有为创建的时候才可以删除
