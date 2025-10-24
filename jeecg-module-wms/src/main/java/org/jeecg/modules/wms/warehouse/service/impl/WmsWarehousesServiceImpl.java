@@ -1,5 +1,7 @@
 package org.jeecg.modules.wms.warehouse.service.impl;
 
+import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import org.jeecg.modules.wms.config.WarehouseDictEnum;
 import org.jeecg.modules.wms.warehouse.entity.WmsWarehouses;
 import org.jeecg.modules.wms.warehouse.mapper.WmsWarehousesMapper;
 import org.jeecg.modules.wms.warehouse.service.IWmsWarehousesService;
@@ -15,5 +17,29 @@ import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
  */
 @Service
 public class WmsWarehousesServiceImpl extends ServiceImpl<WmsWarehousesMapper, WmsWarehouses> implements IWmsWarehousesService {
+    @Override
+    public void deleteById(String id) {
+        //根据id查询状态 只有为创建的时候才可以删除
+        WmsWarehouses wmsWarehouses = this.getOne(Wrappers.lambdaQuery(WmsWarehouses.class).eq(WmsWarehouses::getId, id));
+        if (!WarehouseDictEnum.STATUS_CREATED.getCode().equals(wmsWarehouses.getStatus())) {
+            throw new RuntimeException("该仓库状态异常,无法删除");
+        }
+        this.removeById(id);
+    }
+
+    @Override
+    public void add(WmsWarehouses wmsWarehouses) {
+        //根据仓库代码查询仓库信息
+        long count = this.count(Wrappers.lambdaQuery(WmsWarehouses.class)
+                .eq(WmsWarehouses::getWarehouseCode, wmsWarehouses.getWarehouseCode())
+        );
+        //存在 抛出异常告诉前端 该仓库编码已经存在
+        if (count > 0) {
+            throw new RuntimeException("该仓库编码已经存在");
+        }
+        //不存在 添加
+        this.save(wmsWarehouses);
+    }
+
 
 }

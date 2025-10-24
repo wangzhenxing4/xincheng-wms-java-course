@@ -86,7 +86,7 @@ public class WmsWarehousesController extends JeecgController<WmsWarehouses, IWms
 	@RequiresPermissions("warehouse:wms_warehouses:add")
 	@PostMapping(value = "/add")
 	public Result<String> add(@RequestBody WmsWarehouses wmsWarehouses) {
-		wmsWarehousesService.save(wmsWarehouses);
+		wmsWarehousesService.add(wmsWarehouses);
 		return Result.OK("添加成功！");
 	}
 	
@@ -116,7 +116,7 @@ public class WmsWarehousesController extends JeecgController<WmsWarehouses, IWms
 	@RequiresPermissions("warehouse:wms_warehouses:delete")
 	@DeleteMapping(value = "/delete")
 	public Result<String> delete(@RequestParam(name="id",required=true) String id) {
-		wmsWarehousesService.removeById(id);
+		wmsWarehousesService.deleteById(id);
 		return Result.OK("删除成功!");
 	}
 	

@@ -11,4 +11,7 @@ import com.baomidou.mybatisplus.extension.service.IService;
  */
 public interface IWmsWarehousesService extends IService<WmsWarehouses> {
 
+    void deleteById(String id);
+
+    void add(WmsWarehouses wmsWarehouses);
 }
