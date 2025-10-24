@@ -86,6 +86,7 @@
 	<modules>
         <module>jeecg-boot-base-core</module>
         <module>jeecg-module-system</module>
+        <module>jeecg-module-wms</module>
         <module>jeecg-boot-module</module>
     </modules>
 
