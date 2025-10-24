@@ -13,6 +13,8 @@ import java.util.List;
  */
 public interface IWmsWarehousesService extends IService<WmsWarehouses> {
 
+    void edit(WmsWarehouses wmsWarehouses);
+
     void deleteBatch(List<String> list);
 
     void deleteById(String id);

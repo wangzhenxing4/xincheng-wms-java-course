@@ -101,7 +101,7 @@ public class WmsWarehousesController extends JeecgController<WmsWarehouses, IWms
 	@RequiresPermissions("warehouse:wms_warehouses:edit")
 	@RequestMapping(value = "/edit", method = {RequestMethod.PUT,RequestMethod.POST})
 	public Result<String> edit(@RequestBody WmsWarehouses wmsWarehouses) {
-		wmsWarehousesService.updateById(wmsWarehouses);
+		wmsWarehousesService.edit(wmsWarehouses);
 		return Result.OK("编辑成功!");
 	}
 	

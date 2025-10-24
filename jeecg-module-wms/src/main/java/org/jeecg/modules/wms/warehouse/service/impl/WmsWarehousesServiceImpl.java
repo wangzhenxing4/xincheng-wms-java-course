@@ -20,6 +20,23 @@ import java.util.List;
 @Service
 public class WmsWarehousesServiceImpl extends ServiceImpl<WmsWarehousesMapper, WmsWarehouses> implements IWmsWarehousesService {
     @Override
+    public void edit(WmsWarehouses wmsWarehouses) {
+       //仓库代码不能重复 根据仓库代码和id来查询
+        long count = this.count(Wrappers.lambdaQuery(WmsWarehouses.class).eq(WmsWarehouses::getWarehouseCode, wmsWarehouses.getWarehouseCode())
+                .ne(WmsWarehouses::getId, wmsWarehouses.getId())
+        );
+        //如果 能够查到id不一样，但是编码一样，则不能添加
+        if (count > 0) {
+            throw new RuntimeException("该仓库编码已经存在");
+        }
+        //判断如果是启用 则不允许修改
+        if (WarehouseDictEnum.STATUS_ACTIVE.getCode().equals(wmsWarehouses.getStatus())) {
+            throw new RuntimeException("该仓库状态异常,无法修改");
+        }
+        this.updateById(wmsWarehouses);
+    }
+
+    @Override
     public void deleteBatch(List<String> list) {
         //使用stream流，判断状态为创建的仓库编码才可以删除
         list.stream().map(warehouseId -> {
