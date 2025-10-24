@@ -1,6 +1,10 @@
 package org.jeecg.modules.wms.warehouse.service.impl;
 
+import ch.qos.logback.core.util.StringUtil;
+import cn.hutool.core.util.ObjectUtil;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import me.zhyd.oauth.utils.StringUtils;
+import org.jeecg.common.exception.JeecgBootException;
 import org.jeecg.modules.wms.config.WarehouseDictEnum;
 import org.jeecg.modules.wms.warehouse.entity.WmsWarehouses;
 import org.jeecg.modules.wms.warehouse.mapper.WmsWarehousesMapper;
@@ -14,24 +18,58 @@ import java.util.List;
 /**
  * @Description: 仓库表
  * @Author: jeecg-boot
- * @Date:   2025-10-24
+ * @Date: 2025-10-24
  * @Version: V1.0
  */
 @Service
 public class WmsWarehousesServiceImpl extends ServiceImpl<WmsWarehousesMapper, WmsWarehouses> implements IWmsWarehousesService {
     @Override
+    public void disable(String id) {
+        //校验参数是否为空
+        if (StringUtils.isEmpty( id)) {
+            throw new JeecgBootException("参数为空");
+        }
+        //校验仓库是否存在
+        WmsWarehouses wmsWarehouses = getById(id);
+        if (wmsWarehouses == null) {
+            throw new JeecgBootException("仓库不存在");
+        }
+        //仓库状态为“启用”时方可禁用
+        if (!WarehouseDictEnum.STATUS_ACTIVE.getCode().equals(wmsWarehouses.getStatus())) {
+            throw new JeecgBootException("仓库状态为“启用”时方可禁用");
+        }
+        wmsWarehouses.setStatus(WarehouseDictEnum.STATUS_INACTIVE.getCode());
+        updateById(wmsWarehouses);
+    }
+
+    @Override
+    public void enable(String id) {
+        //校验参数是否为空
+        if (StringUtils.isEmpty( id)) {
+            throw new JeecgBootException("参数为空");
+        }
+        //校验仓库是否存在
+        WmsWarehouses wmsWarehouses = getById(id);
+        if (wmsWarehouses == null) {
+            throw new JeecgBootException("仓库不存在");
+        }
+        //仓库状态为“创建”或禁用时方可启用
+        if (!WarehouseDictEnum.STATUS_CREATED.getCode().equals(wmsWarehouses.getStatus()) && !WarehouseDictEnum.STATUS_INACTIVE.getCode().equals(wmsWarehouses.getStatus())) {
+            throw new JeecgBootException("仓库状态为“创建”或禁用时方可启用");
+        }
+        wmsWarehouses.setStatus(WarehouseDictEnum.STATUS_ACTIVE.getCode());
+        updateById(wmsWarehouses);
+    }
+
+    @Override
     public void edit(WmsWarehouses wmsWarehouses) {
-       //仓库代码不能重复 根据仓库代码和id来查询
+        //仓库代码不能重复 根据仓库代码和id来查询
         long count = this.count(Wrappers.lambdaQuery(WmsWarehouses.class).eq(WmsWarehouses::getWarehouseCode, wmsWarehouses.getWarehouseCode())
                 .ne(WmsWarehouses::getId, wmsWarehouses.getId())
         );
         //如果 能够查到id不一样，但是编码一样，则不能添加
         if (count > 0) {
             throw new RuntimeException("该仓库编码已经存在");
-        }
-        //判断如果是启用 则不允许修改
-        if (WarehouseDictEnum.STATUS_ACTIVE.getCode().equals(wmsWarehouses.getStatus())) {
-            throw new RuntimeException("该仓库状态异常,无法修改");
         }
         this.updateById(wmsWarehouses);
     }
