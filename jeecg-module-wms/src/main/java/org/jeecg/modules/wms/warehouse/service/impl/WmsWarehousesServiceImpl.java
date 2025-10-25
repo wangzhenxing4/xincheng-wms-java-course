@@ -76,5 +76,37 @@ public class WmsWarehousesServiceImpl extends ServiceImpl<WmsWarehousesMapper, W
         this.save(wmsWarehouses);
     }
 
+    @Override
+    public void enable(String id) {
+        //参数校验 id一定存在 校验能不能根据仓库查到仓库信息
+        WmsWarehouses wmsWarehouses = this.getOne(Wrappers.lambdaQuery(WmsWarehouses.class).eq(WmsWarehouses::getId, id));
+        //判断是否这个仓库信息为空
+        if (ObjectUtil.isEmpty(wmsWarehouses)) {
+            throw new RuntimeException("该仓库信息不存在");
+        }
+        //判断该仓库的状态 只有禁用才可以启用
+        if (!WarehouseDictEnum.STATUS_INACTIVE.getCode().equals(wmsWarehouses.getStatus())) {
+            throw new RuntimeException("该仓库状态异常,无法启用");
+        }
+        wmsWarehouses.setStatus(WarehouseDictEnum.STATUS_ACTIVE.getCode());
+        this.updateById(wmsWarehouses);
+    }
+
+    @Override
+    public void disable(String id) {
+        //参数校验 id一定存在 校验能不能根据仓库查到仓库信息
+        WmsWarehouses wmsWarehouses = this.getOne(Wrappers.lambdaQuery(WmsWarehouses.class).eq(WmsWarehouses::getId, id));
+        //判断是否这个仓库信息为空
+        if (ObjectUtil.isEmpty(wmsWarehouses)) {
+            throw new RuntimeException("该仓库信息不存在");
+        }
+        //判断该仓库的状态 只有禁用才可以启用
+        if (!WarehouseDictEnum.STATUS_ACTIVE.getCode().equals(wmsWarehouses.getStatus())) {
+            throw new RuntimeException("该仓库状态异常,无法禁用");
+        }
+        wmsWarehouses.setStatus(WarehouseDictEnum.STATUS_INACTIVE.getCode());
+        this.updateById(wmsWarehouses);
+    }
+
 
 }

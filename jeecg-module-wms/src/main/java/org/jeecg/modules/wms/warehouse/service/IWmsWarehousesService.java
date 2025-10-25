@@ -22,4 +22,7 @@ public interface IWmsWarehousesService extends IService<WmsWarehouses> {
 
     void add(WmsWarehouses wmsWarehouses);
 
+    void enable(String id);
+
+    void disable(String id);
 }
