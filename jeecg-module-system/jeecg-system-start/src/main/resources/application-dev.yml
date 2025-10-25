@@ -24,8 +24,8 @@ management:
         include: metrics,jeecghttptrace
 #        include: metrics,httpexchanges,jeecghttptrace
 spring:
-  main:
-    lazy-initialization: true
+#  main:
+#    lazy-initialization: true
   flyway:
     # 是否启用flyway
     enabled: true

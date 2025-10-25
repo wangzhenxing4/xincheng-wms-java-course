@@ -85,6 +85,10 @@ public class SpringContextUtils implements ApplicationContextAware {
 	 * @return
 	 */
 	public static Object getBean(String name) {
+        ApplicationContext context = getApplicationContext();
+        if (context == null) {
+            throw new IllegalStateException("ApplicationContext not initialized");
+        }
 		return getApplicationContext().getBean(name);
 	}
 
@@ -96,6 +100,10 @@ public class SpringContextUtils implements ApplicationContextAware {
 	 * @return
 	 */
 	public static <T> T getBean(Class<T> clazz) {
+        ApplicationContext context = getApplicationContext();
+        if (context == null) {
+            throw new IllegalStateException("ApplicationContext not initialized");
+        }
 		return getApplicationContext().getBean(clazz);
 	}
 
@@ -108,6 +116,10 @@ public class SpringContextUtils implements ApplicationContextAware {
 	 * @return
 	 */
 	public static <T> T getBean(String name, Class<T> clazz) {
+        ApplicationContext context = getApplicationContext();
+        if (context == null) {
+            throw new IllegalStateException("ApplicationContext not initialized");
+        }
 		return getApplicationContext().getBean(name, clazz);
 	}
 }
