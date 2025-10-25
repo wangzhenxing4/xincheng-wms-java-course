@@ -21,9 +21,11 @@ management:
   endpoints:
     web:
       exposure:
-        include: metrics,httpexchanges,jeecghttptrace
-
+        include: metrics,jeecghttptrace
+#        include: metrics,httpexchanges,jeecghttptrace
 spring:
+  main:
+    lazy-initialization: true
   flyway:
     # 是否启用flyway
     enabled: true
@@ -145,7 +147,8 @@ spring:
           selectWhereAlwayTrueCheck: false
         # 打开mergeSql功能；慢SQL记录
         stat:
-          merge-sql: true
+          merge-sql: false
+#          merge-sql: true
           slow-sql-millis: 5000
       datasource:
         master:
@@ -289,6 +292,7 @@ cas:
 #Mybatis输出sql日志
 logging:
   level:
+    org.springframework.boot: info
     org.springframework.context.support.PostProcessorRegistrationDelegate: error
     org.flywaydb: debug
     org.jeecg.modules.system.mapper: info

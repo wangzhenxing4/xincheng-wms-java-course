@@ -23,43 +23,7 @@ import java.util.List;
  */
 @Service
 public class WmsWarehousesServiceImpl extends ServiceImpl<WmsWarehousesMapper, WmsWarehouses> implements IWmsWarehousesService {
-    @Override
-    public void disable(String id) {
-        //校验参数是否为空
-        if (StringUtils.isEmpty( id)) {
-            throw new JeecgBootException("参数为空");
-        }
-        //校验仓库是否存在
-        WmsWarehouses wmsWarehouses = getById(id);
-        if (wmsWarehouses == null) {
-            throw new JeecgBootException("仓库不存在");
-        }
-        //仓库状态为“启用”时方可禁用
-        if (!WarehouseDictEnum.STATUS_ACTIVE.getCode().equals(wmsWarehouses.getStatus())) {
-            throw new JeecgBootException("仓库状态为“启用”时方可禁用");
-        }
-        wmsWarehouses.setStatus(WarehouseDictEnum.STATUS_INACTIVE.getCode());
-        updateById(wmsWarehouses);
-    }
 
-    @Override
-    public void enable(String id) {
-        //校验参数是否为空
-        if (StringUtils.isEmpty( id)) {
-            throw new JeecgBootException("参数为空");
-        }
-        //校验仓库是否存在
-        WmsWarehouses wmsWarehouses = getById(id);
-        if (wmsWarehouses == null) {
-            throw new JeecgBootException("仓库不存在");
-        }
-        //仓库状态为“创建”或禁用时方可启用
-        if (!WarehouseDictEnum.STATUS_CREATED.getCode().equals(wmsWarehouses.getStatus()) && !WarehouseDictEnum.STATUS_INACTIVE.getCode().equals(wmsWarehouses.getStatus())) {
-            throw new JeecgBootException("仓库状态为“创建”或禁用时方可启用");
-        }
-        wmsWarehouses.setStatus(WarehouseDictEnum.STATUS_ACTIVE.getCode());
-        updateById(wmsWarehouses);
-    }
 
     @Override
     public void edit(WmsWarehouses wmsWarehouses) {

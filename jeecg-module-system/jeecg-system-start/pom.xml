@@ -19,11 +19,11 @@
             <version>${jeecgboot.version}</version>
         </dependency>
         <!-- DEMO 示例模块 -->
-        <dependency>
+    <!--    <dependency>
             <groupId>org.jeecgframework.boot</groupId>
             <artifactId>jeecg-module-demo</artifactId>
             <version>${jeecgboot.version}</version>
-        </dependency>
+        </dependency>-->
 
         <dependency>
             <groupId>org.jeecgframework.boot</groupId>
