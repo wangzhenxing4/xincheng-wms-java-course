@@ -16,4 +16,8 @@ public interface IWmsStorageZonesService extends IService<WmsStorageZones> {
     void delete(String id);
 
     void deleteBatch(List<String> list);
+
+    void disable(String id);
+
+    void enable(String id);
 }

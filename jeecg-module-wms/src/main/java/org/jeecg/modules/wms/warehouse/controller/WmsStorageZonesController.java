@@ -125,7 +125,24 @@ public class WmsStorageZonesController extends JeecgController<WmsStorageZones, 
 		wmsStorageZonesService.delete(id);
 		return Result.OK("删除成功!");
 	}
-	
+
+     @AutoLog(value = "储区表-根据id启用")
+     @Operation(summary="储区表-根据id启用")
+//     @RequiresPermissions("warehouse:wms_warehouses:enable")
+     @PutMapping(value = "/enable")
+     public Result<String> enable(@RequestParam(name="id",required=true) String id) {
+         wmsStorageZonesService.enable(id);
+         return Result.OK("启用成功!");
+     }
+
+     @AutoLog(value = "储区表-根据id禁用")
+     @Operation(summary="储区表-根据id禁用")
+//     @RequiresPermissions("warehouse:wms_warehouses:disable")
+     @PutMapping(value = "/disable")
+     public Result<String> disable(@RequestParam(name="id",required=true) String id) {
+         wmsStorageZonesService.disable(id);
+         return Result.OK("禁用成功!");
+     }
 	/**
 	 *  批量删除
 	 *
