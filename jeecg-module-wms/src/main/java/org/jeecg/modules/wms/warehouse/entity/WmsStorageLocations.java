@@ -22,7 +22,7 @@ import lombok.experimental.Accessors;
 /**
  * @Description: 储位表
  * @Author: jeecg-boot
- * @Date:   2025-10-25
+ * @Date:   2025-10-26
  * @Version: V1.0
  */
 @Data
@@ -61,7 +61,8 @@ public class WmsStorageLocations implements Serializable {
     @Schema(description = "库位编码")
     private java.lang.String locationCode;
 	/**储位类别*/
-	@Excel(name = "储位类别", width = 15)
+	@Excel(name = "储位类别", width = 15, dicCode = "location_category")
+	@Dict(dicCode = "location_category")
     @Schema(description = "储位类别")
     private java.lang.String locationCategory;
 	/**库位类型*/
@@ -70,16 +71,18 @@ public class WmsStorageLocations implements Serializable {
     @Schema(description = "库位类型")
     private java.lang.String locationType;
 	/**状态*/
-	@Excel(name = "状态", width = 15, dicCode = "dict_item_status")
-	@Dict(dicCode = "dict_item_status")
+	@Excel(name = "状态", width = 15, dicCode = "wms_status")
+	@Dict(dicCode = "wms_status")
     @Schema(description = "状态")
     private java.lang.String status;
 	/**所属仓库*/
-	@Excel(name = "所属仓库", width = 15)
+	@Excel(name = "所属仓库", width = 15, dictTable = "wms_warehouses", dicText = "warehouse_name", dicCode = "id")
+	@Dict(dictTable = "wms_warehouses", dicText = "warehouse_name", dicCode = "id")
     @Schema(description = "所属仓库")
     private java.lang.String warehouseId;
 	/**所属库区*/
-	@Excel(name = "所属库区", width = 15)
+	@Excel(name = "所属库区", width = 15, dictTable = "wms_storage_zones", dicText = "zone_name", dicCode = "id")
+	@Dict(dictTable = "wms_storage_zones", dicText = "zone_name", dicCode = "id")
     @Schema(description = "所属库区")
     private java.lang.String zoneId;
 	/**巷道*/

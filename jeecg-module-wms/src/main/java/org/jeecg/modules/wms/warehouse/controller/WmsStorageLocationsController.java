@@ -42,7 +42,7 @@ import org.apache.shiro.authz.annotation.RequiresPermissions;
  /**
  * @Description: 储位表
  * @Author: jeecg-boot
- * @Date:   2025-10-25
+ * @Date:   2025-10-26
  * @Version: V1.0
  */
 @Tag(name="储位表")
@@ -69,7 +69,11 @@ public class WmsStorageLocationsController extends JeecgController<WmsStorageLoc
 								   @RequestParam(name="pageNo", defaultValue="1") Integer pageNo,
 								   @RequestParam(name="pageSize", defaultValue="10") Integer pageSize,
 								   HttpServletRequest req) {
-        QueryWrapper<WmsStorageLocations> queryWrapper = QueryGenerator.initQueryWrapper(wmsStorageLocations, req.getParameterMap());
+        // 自定义查询规则
+        Map<String, QueryRuleEnum> customeRuleMap = new HashMap<>();
+        // 自定义多选的查询规则为：LIKE_WITH_OR
+        customeRuleMap.put("warehouseId", QueryRuleEnum.LIKE_WITH_OR);
+        QueryWrapper<WmsStorageLocations> queryWrapper = QueryGenerator.initQueryWrapper(wmsStorageLocations, req.getParameterMap(),customeRuleMap);
 		Page<WmsStorageLocations> page = new Page<WmsStorageLocations>(pageNo, pageSize);
 		IPage<WmsStorageLocations> pageList = wmsStorageLocationsService.page(page, queryWrapper);
 		return Result.OK(pageList);
@@ -118,6 +122,32 @@ public class WmsStorageLocationsController extends JeecgController<WmsStorageLoc
 	public Result<String> delete(@RequestParam(name="id",required=true) String id) {
 		wmsStorageLocationsService.removeById(id);
 		return Result.OK("删除成功!");
+	}	/**
+	 *   通过id启用
+	 *
+	 * @param id
+	 * @return
+	 */
+	@AutoLog(value = "储位表-通过id启用")
+	@Operation(summary="储位表-通过id启用")
+	//@RequiresPermissions("warehouse:wms_storage_locations:delete")
+	@PutMapping(value = "/enable")
+	public Result<String> enable(@RequestParam(name="id",required=true) String id) {
+		wmsStorageLocationsService.enable(id);
+		return Result.OK("启用成功!");
+	}	/**
+	 *   通过id禁用
+	 *
+	 * @param id
+	 * @return
+	 */
+	@AutoLog(value = "储位表-通过id禁用")
+	@Operation(summary="储位表-通过id禁用")
+	//@RequiresPermissions("warehouse:wms_storage_locations:delete")
+	@DeleteMapping(value = "/disable")
+	public Result<String> disable(@RequestParam(name="id",required=true) String id) {
+		wmsStorageLocationsService.disable(id);
+		return Result.OK("禁用成功!");
 	}
 	
 	/**

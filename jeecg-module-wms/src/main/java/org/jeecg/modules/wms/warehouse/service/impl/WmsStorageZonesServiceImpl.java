@@ -59,9 +59,9 @@ public class WmsStorageZonesServiceImpl extends ServiceImpl<WmsStorageZonesMappe
         if (ObjectUtil.isEmpty(wmsStorageZones)) {
             throw new RuntimeException("该储区信息不存在");
         }
-        //判断该仓库的状态 只有禁用才可以启用
-        if (!WarehouseDictEnum.STATUS_INACTIVE.getCode().equals(wmsStorageZones.getStatus())) {
-            throw new RuntimeException("该储区状态异常,无法启用");
+        //判断该仓库的状态 启用状态无法启用
+        if(WarehouseDictEnum.STATUS_ACTIVE.getCode().equals(wmsStorageZones.getStatus())){
+            throw new RuntimeException("该储区已启用");
         }
         wmsStorageZones.setStatus(WarehouseDictEnum.STATUS_ACTIVE.getCode());
         this.updateById(wmsStorageZones);
@@ -75,7 +75,7 @@ public class WmsStorageZonesServiceImpl extends ServiceImpl<WmsStorageZonesMappe
         if (ObjectUtil.isEmpty(wmsStorageZones)) {
             throw new RuntimeException("该储区信息不存在");
         }
-        //判断该仓库的状态 只有禁用才可以启用
+        //判断该仓库的状态 只有启用才可以禁用
         if (!WarehouseDictEnum.STATUS_ACTIVE.getCode().equals(wmsStorageZones.getStatus())) {
             throw new RuntimeException("该储区状态异常,无法禁用");
         }

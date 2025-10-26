@@ -9,7 +9,7 @@ import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 /**
  * @Description: 储位表
  * @Author: jeecg-boot
- * @Date:   2025-10-25
+ * @Date:   2025-10-26
  * @Version: V1.0
  */
 public interface WmsStorageLocationsMapper extends BaseMapper<WmsStorageLocations> {

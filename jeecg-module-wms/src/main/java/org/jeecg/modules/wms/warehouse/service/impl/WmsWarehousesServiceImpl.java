@@ -84,10 +84,10 @@ public class WmsWarehousesServiceImpl extends ServiceImpl<WmsWarehousesMapper, W
         if (ObjectUtil.isEmpty(wmsWarehouses)) {
             throw new RuntimeException("该仓库信息不存在");
         }
-        //判断该仓库的状态 只有禁用才可以启用
-        if (!WarehouseDictEnum.STATUS_INACTIVE.getCode().equals(wmsWarehouses.getStatus())) {
-            throw new RuntimeException("该仓库状态异常,无法启用");
-        }
+        //判断该仓库的状态 启用的无法启用
+       if (WarehouseDictEnum.STATUS_ACTIVE.getCode().equals(wmsWarehouses.getStatus())){
+           throw new RuntimeException("该仓库已经启用");
+       }
         wmsWarehouses.setStatus(WarehouseDictEnum.STATUS_ACTIVE.getCode());
         this.updateById(wmsWarehouses);
     }
@@ -100,7 +100,7 @@ public class WmsWarehousesServiceImpl extends ServiceImpl<WmsWarehousesMapper, W
         if (ObjectUtil.isEmpty(wmsWarehouses)) {
             throw new RuntimeException("该仓库信息不存在");
         }
-        //判断该仓库的状态 只有禁用才可以启用
+        //判断该仓库的状态 只有启用才可以禁用
         if (!WarehouseDictEnum.STATUS_ACTIVE.getCode().equals(wmsWarehouses.getStatus())) {
             throw new RuntimeException("该仓库状态异常,无法禁用");
         }
